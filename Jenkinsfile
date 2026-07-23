@@ -15,7 +15,7 @@ pipeline{
          echo 'Building Application'
        }
      }
-    stage('Test){
+    stage('Test'){
           steps {
             echo 'Testing Application'
           }
