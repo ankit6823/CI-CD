@@ -1,0 +1,38 @@
+
+name: Hello CI Pipeline.
+
+# Trigger workflow whenever code is pushed
+on:
+  push:
+
+jobs:
+
+  # First job
+  hello:
+    name: Hello Job
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Hello Message
+        run: echo "Hello! My first CI/CD pipeline is running."
+
+      - name: Print Commit SHA
+        run: echo "Commit SHA:$GITHUB_SHA"
+
+      - name: Print Runner OS
+        run: echo "Runner OS:$RUNNER_OS"
+
+  # Second job
+  second-job:
+    name: Second Job
+    runs-on: ubuntu-latest
+
+    # Wait for hello job to complete
+    needs: hello
+
+    steps:
+      - name: Print Second Job Message
+        run: echo "Second job started successfully!"
+
+      - name: Print Pipeline Status
+        run: echo "The first job completed successfully."
